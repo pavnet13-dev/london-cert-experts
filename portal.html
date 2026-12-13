@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Client Portal | London Cert Experts</title>
-<meta name="description" content="Request a copy of your certificate, check a booking or change an appointment with London Cert Experts.">
-<link rel="canonical" href="https://londoncertexperts.co.uk/portal.html">
-<meta name="robots" content="noindex,follow"><meta name="theme-color" content="#5c0a14">
+<meta name="description" content="Sign in to store your property compliance certificates and ask London Cert Experts to manage compliance for you.">
+<link rel="canonical" href="https://londoncertexperts.co.uk/portal.html"><meta name="robots" content="noindex,follow"><meta name="theme-color" content="#5c0a14">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
 <style>
@@ -81,7 +80,22 @@ nav.open{display:block}nav ul{flex-direction:column;align-items:flex-start}.seal
 .pt h3{font-size:1.08rem}.pt table{width:100%;border-collapse:collapse;flex:1}
 .pt td{padding:.55rem 1.1rem;border-bottom:1px solid var(--line)}.pt td+td{text-align:right;font-weight:700;color:var(--red);white-space:nowrap}
 .pt tr:nth-child(even){background:var(--soft)}.pt-f{padding:.8rem 1.1rem;font-weight:600;color:var(--red-d)}
-
+[hidden]{display:none!important}
+.msg{font-size:.92rem;color:var(--red-d);min-height:1.4em}.msg.bad{color:#b00020;font-weight:600}
+.tabs{display:flex;gap:.5rem;margin-bottom:1rem}.tabs button{flex:1;padding:.6rem;border:2px solid var(--red);background:#fff;color:var(--red);border-radius:8px;font:600 1rem inherit;cursor:pointer}.tabs button.on{background:var(--red);color:#fff}
+.box{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--r);padding:1.5rem}
+.sm{padding:.45rem .9rem;min-height:0;font-size:.9rem;cursor:pointer}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.pc{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-bottom:1.2rem;overflow:hidden}
+.pc>header{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:center;background:var(--oxblood);color:#fff;padding:.9rem 1.1rem;border-bottom:3px solid var(--gold)}
+.pc table{width:100%;border-collapse:collapse}.pc td{padding:.6rem 1.1rem;border-bottom:1px solid var(--line);vertical-align:middle}
+.pc small{color:var(--mute)}.pc>header small{color:var(--gold-l)}
+.act{text-align:right;white-space:nowrap}.act button{background:none;border:0;color:var(--red);font-weight:600;cursor:pointer;margin-left:.6rem;text-decoration:underline}
+.bd{display:inline-block;padding:.15rem .6rem;border-radius:20px;font-size:.82rem;font-weight:600}
+.b-r{background:#fde4e4;color:#a8111e}.b-g{background:var(--gold-l);color:var(--oxblood)}.b-v{background:#e3f1e5;color:#1d5b2a}.b-n{background:var(--soft);color:var(--mute)}
+.up{display:flex;flex-wrap:wrap;gap:.6rem;padding:1rem 1.1rem;background:var(--soft);align-items:center}.up input,.up select{width:auto;flex:1 1 150px}
+.lnk{background:none;border:0;color:var(--red);text-decoration:underline;cursor:pointer;font:inherit}
+@media(max-width:820px){#pf{grid-template-columns:1fr!important}}
 </style></head><body>
 <div class="top"><div class="wrap"><span>Mon to Fri, 9am to 6pm</span><span><a href="mailto:info@londoncertexperts.co.uk">info@londoncertexperts.co.uk</a></span></div></div>
 <header class="main"><div class="wrap">
@@ -92,22 +106,20 @@ nav.open{display:block}nav ul{flex-direction:column;align-items:flex-start}.seal
 <li><a class="btn btn-red" href="/#contact">Book a certificate</a></li></ul></nav>
 </div></header>
 <main>
-<section class="hero" style="padding:3.5rem 0"><div class="wrap" style="grid-template-columns:1fr"><div><h1>Client portal</h1><p>Need a copy of your certificate, an update on a booking or to change an appointment? Send us a request and we will reply by email.</p></div></div></section>
-<section><div class="wrap contact">
-<div><h2>How can we help?</h2><p class="lead">Tell us which property and service it relates to. We usually reply within one working day.</p>
-<ul class="areas" style="columns:1"><li>Copy of a certificate or report</li><li>Booking status</li><li>Change or cancel an appointment</li><li>Questions about remedial work</li></ul>
-<p style="margin-top:1.5rem"><b>Email:</b> <a href="mailto:info@londoncertexperts.co.uk">info@londoncertexperts.co.uk</a><br><b>Hours:</b> Mon to Fri, 9am to 6pm</p>
-<p style="margin-top:1rem"><a class="btn btn-gold" href="/#contact">Book a new certificate</a></p></div>
-<!-- Replace YOUR_ID with your Formspree form ID -->
-<form action="https://formspree.io/f/YOUR_ID" method="POST">
-<label>Request type<select name="request"><option>Copy of certificate or report</option><option>Booking status</option><option>Change or cancel appointment</option><option>Something else</option></select></label>
-<label>Full name<input name="name" required autocomplete="name"></label>
-<label>Email used for the booking<input name="email" type="email" required autocomplete="email"></label>
-<label>Property postcode<input name="postcode" autocomplete="postal-code"></label>
-<label>Message<textarea name="message" required></textarea></label>
-<button class="btn btn-red" type="submit">Send request</button>
-</form></div></section>
-</main>
+<section class="hero" style="padding:3rem 0"><div class="wrap" style="grid-template-columns:1fr"><div><h1>Client portal</h1><p>Keep every certificate for every property in one safe place, see what is expiring, and hand the compliance work over to us.</p></div></div></section>
+<section><div class="wrap">
+<div id="setup" class="box" hidden><h3>Setup needed</h3><p>Add your Supabase address and key at the top of the script in <code>portal.html</code>. Steps are in <code>supabase-setup.sql</code>.</p></div>
+<div id="auth" class="contact">
+<div><h2>All your compliance, in one place</h2><ul class="areas" style="columns:1;color:var(--ink)"><li>Save EICR, gas, fire, EPC and other certificates for each property</li><li>See which certificates are valid, due soon or expired</li><li>Ask London Cert Experts to manage compliance for any property</li></ul></div>
+<div class="box"><div class="tabs"><button id="t-in" class="on" type="button">Sign in</button><button id="t-up" type="button">Create account</button></div>
+<form id="af"><label>Email<input id="em" type="email" required autocomplete="email"></label><label>Password (8+ characters)<input id="pw" type="password" minlength="8" required autocomplete="current-password"></label>
+<button id="ab" class="btn btn-red" type="submit">Sign in</button><button class="lnk" id="fp" type="button">Forgot password?</button><p id="am" class="msg" role="status"></p></form></div>
+</div>
+<div id="app" hidden>
+<div class="bar"><div><h2>Your properties</h2><small id="who"></small></div><button id="so" class="btn btn-out sm" style="color:var(--red);border-color:var(--red)">Sign out</button></div>
+<form id="pf" class="box" style="margin-bottom:1.5rem;grid-template-columns:2fr 1fr 1fr auto;align-items:end"><label>Property address<input id="pa" required></label><label>Postcode<input id="pp"></label><label>Type<select id="pk"><option>House</option><option>Flat</option><option>HMO</option><option>Commercial</option></select></label><button class="btn btn-gold" type="submit">Add property</button></form>
+<p id="pm" class="msg"></p><p id="lm" class="msg"></p><div id="plist"></div>
+</div></div></section></main>
 <footer><div class="wrap">
 <div><h3>London Cert Experts</h3><p>Electrical, gas and fire compliance for London properties.</p></div>
 <div><h3>Services</h3><ul><li><a href="/services/eicr.html">EICR</a></li><li><a href="/services/gas-safety.html">Gas safety</a></li><li><a href="/services/fire-alarm.html">Fire alarm</a></li><li><a href="/services/emergency-lighting.html">Emergency lighting</a></li><li><a href="/services/fra.html">Fire risk assessment</a></li><li><a href="/services/epc.html">EPC</a></li><li><a href="/services/pat-testing.html">PAT testing</a></li></ul></div>
@@ -115,7 +127,37 @@ nav.open{display:block}nav ul{flex-direction:column;align-items:flex-start}.seal
 <div><h3>Contact</h3><p>REPLACE: street address, London, postcode<br>info@londoncertexperts.co.uk<br>Company no. REPLACE</p></div>
 </div></footer>
 <a class="wa" href="https://wa.me/447366840036?text=Hello%20London%20Cert%20Experts%2C%20I%20need%20a%20certificate" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.6L3 29l7.1-2.2c1.8 1 3.8 1.500 5.900 1.500 7 0 12.700-5.600 12.700-12.500S23 3 16 3zm0 22.700c-1.900 0-3.700-.5-5.300-1.500l-.4-.2-4.200 1.300 1.400-4-.3-.4a10 10 0 0 1-1.600-5.400C5.600 10 10.300 5.500 16 5.500s10.400 4.500 10.400 10-4.700 10.200-10.400 10.200zm5.700-7.500c-.3-.2-1.800-.9-2.100-1-.3-.1-.5-.2-.7.200-.2.300-.8 1-1 1.200-.2.200-.4.200-.7.100-.3-.2-1.300-.5-2.500-1.500-.9-.8-1.500-1.800-1.700-2.100-.2-.3 0-.5.100-.6l.5-.5c.1-.2.200-.3.300-.5.100-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400-.3.300-1.100 1.100-1.100 2.600s1.100 3 1.300 3.200c.2.200 2.200 3.300 5.200 4.600.7.300 1.300.5 1.700.6.700.2 1.400.2 1.900.1.600-.1 1.800-.7 2-1.400.3-.7.300-1.300.2-1.400-.1-.2-.3-.2-.6-.4z"/></svg></a>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-var b=document.querySelector('.menu'),n=document.getElementById('nav');
-b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+var SB_URL='YOUR_SUPABASE_URL',SB_KEY='YOUR_SUPABASE_ANON_KEY';
+var $=function(i){return document.getElementById(i)},user=null,mode='in',sb;
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var TYPES=['EICR','Gas Safety Certificate','Fire Alarm Certificate','Emergency Lighting Certificate','EPC','Fire Risk Assessment','PAT Testing','Other'];
+function msg(id,t,bad){var e=$(id);e.textContent=t||'';e.className='msg'+(bad?' bad':'')}
+function st(x){if(!x)return['No expiry date','b-n'];var n=Math.round((new Date(x)-new Date().setHours(0,0,0,0))/864e5);return n<0?['Expired','b-r']:n<=60?['Due in '+n+' days','b-g']:['Valid until '+x,'b-v']}
+function card(x,ds){var m=x.mgmt==='requested'?'<span class="bd b-g">Management requested. We will contact you.</span>':x.mgmt==='managed'?'<span class="bd b-v">Managed by London Cert Experts</span>':'<button class="btn btn-gold sm" data-act="mgmt" data-id="'+x.id+'">Let us manage this property</button>';
+var rows=ds.map(function(y){var s=st(y.expiry);return'<tr><td>'+esc(y.doc_type)+'<br><small>'+esc(y.file_name)+'</small></td><td><span class="bd '+s[1]+'">'+esc(s[0])+'</span></td><td class="act"><button data-act="dl" data-path="'+esc(y.file_path)+'">View</button><button data-act="del" data-id="'+y.id+'" data-path="'+esc(y.file_path)+'">Delete</button></td></tr>'}).join('')||'<tr><td>No documents yet.</td></tr>';
+return'<article class="pc"><header><div><h3>'+esc(x.address)+'</h3><small>'+esc(x.postcode||'')+' '+esc(x.kind||'')+'</small></div>'+m+'</header><table>'+rows+'</table><form class="up" data-id="'+x.id+'"><select name="dtype" aria-label="Document type">'+TYPES.map(function(t){return'<option>'+t+'</option>'}).join('')+'</select><input type="date" name="expiry" aria-label="Expiry date"><input type="file" name="file" required accept=".pdf,.jpg,.jpeg,.png" aria-label="File"><button class="btn btn-red sm" type="submit">Upload</button></form></article>'}
+async function load(){var p=await sb.from('properties').select('*').order('created_at',{ascending:false}),d=await sb.from('documents').select('*').order('expiry');
+if(p.error||d.error)return msg('lm',(p.error||d.error).message,1);msg('lm','');
+$('plist').innerHTML=p.data.length?p.data.map(function(x){return card(x,d.data.filter(function(y){return y.property_id===x.id}))}).join(''):'<p class="lead">No properties yet. Add your first property above.</p>'}
+function show(s){user=s&&s.user;$('auth').hidden=!!user;$('app').hidden=!user;if(user){$('who').textContent=user.email;load()}}
+if(SB_URL.indexOf('YOUR_')===0){$('setup').hidden=false;$('auth').hidden=true}else{sb=supabase.createClient(SB_URL,SB_KEY);
+sb.auth.getSession().then(function(r){show(r.data.session)});sb.auth.onAuthStateChange(function(_e,s){show(s)})}
+function setMode(m){mode=m;$('t-in').className=m==='in'?'on':'';$('t-up').className=m==='up'?'on':'';$('ab').textContent=m==='in'?'Sign in':'Create account';$('pw').autocomplete=m==='in'?'current-password':'new-password';msg('am','')}
+$('t-in').onclick=function(){setMode('in')};$('t-up').onclick=function(){setMode('up')};
+$('af').onsubmit=async function(e){e.preventDefault();var r,em=$('em').value,pw=$('pw').value;
+if(mode==='up'){r=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.href.split('#')[0]}});if(!r.error&&!r.data.session)return msg('am','Check your email and click the confirmation link, then sign in.')}
+else r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)msg('am',r.error.message,1)};
+$('fp').onclick=async function(){var em=$('em').value;if(!em)return msg('am','Enter your email first.',1);var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split('#')[0]});msg('am',r.error?r.error.message:'Password reset email sent.',!!r.error)};
+$('so').onclick=function(){sb.auth.signOut()};
+$('pf').onsubmit=async function(e){e.preventDefault();var r=await sb.from('properties').insert({address:$('pa').value,postcode:$('pp').value,kind:$('pk').value});if(r.error)return msg('pm',r.error.message,1);e.target.reset();msg('pm','');load()};
+$('plist').addEventListener('click',async function(e){var b=e.target.closest('[data-act]');if(!b)return;var a=b.dataset.act,bk=sb.storage.from('compliance-docs');
+if(a==='dl'){var r=await bk.createSignedUrl(b.dataset.path,60);if(r.data)window.open(r.data.signedUrl,'_blank')}
+if(a==='del'&&confirm('Delete this document?')){await bk.remove([b.dataset.path]);await sb.from('documents').delete().eq('id',b.dataset.id);load()}
+if(a==='mgmt'&&confirm('Ask London Cert Experts to manage compliance for this property?')){await sb.from('properties').update({mgmt:'requested'}).eq('id',b.dataset.id);load()}});
+$('plist').addEventListener('submit',async function(e){e.preventDefault();var f=e.target,file=f.file.files[0];if(!file)return;if(file.size>10485760)return alert('File must be under 10 MB.');
+var path=user.id+'/'+f.dataset.id+'/'+Date.now()+'-'+file.name.replace(/[^\w.\-]/g,'_'),u=await sb.storage.from('compliance-docs').upload(path,file);if(u.error)return alert(u.error.message);
+var r=await sb.from('documents').insert({property_id:f.dataset.id,doc_type:f.dtype.value,expiry:f.expiry.value||null,file_path:path,file_name:file.name});if(r.error)return alert(r.error.message);load()});
+var nb=document.querySelector('.menu'),nv=document.getElementById('nav');nb.addEventListener('click',function(){var o=nv.classList.toggle('open');nb.setAttribute('aria-expanded',o)});
 </script></body></html>
