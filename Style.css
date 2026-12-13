@@ -61,3 +61,14 @@ footer h3{color:var(--gold);font-size:1rem;margin-bottom:.6rem}footer ul{list-st
 nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:3px solid var(--gold);padding:1rem}
 nav.open{display:block}nav ul{flex-direction:column;align-items:flex-start}.seal{right:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.ic{width:46px;height:46px;border-radius:50%;background:var(--red);border:2px solid var(--gold);color:var(--gold-l);display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card .ic{margin-bottom:.3rem}.price small{font-weight:400}
+.art{display:grid;gap:1.6rem}.hero-art{width:100%;max-width:400px;justify-self:center}
+.ptable{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.2rem}
+.pt{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.pt header{display:flex;align-items:center;gap:.8rem;background:var(--oxblood);color:#fff;padding:.9rem 1.1rem;border-bottom:3px solid var(--gold)}
+.pt h3{font-size:1.08rem}.pt table{width:100%;border-collapse:collapse;flex:1}
+.pt td{padding:.55rem 1.1rem;border-bottom:1px solid var(--line)}.pt td+td{text-align:right;font-weight:700;color:var(--red);white-space:nowrap}
+.pt tr:nth-child(even){background:var(--soft)}.pt-f{padding:.8rem 1.1rem;font-weight:600;color:var(--red-d)}
