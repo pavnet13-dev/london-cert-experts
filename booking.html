@@ -139,4 +139,5 @@ f.onsubmit=function(e){e.preventDefault();calc();if(!sel.length){$('bm').textCon
 var w=new Date($('dt').value).getDay();if(w==0||w==6){$('bm').textContent='Please choose a weekday (Monday to Friday).';return}
 $('bm').textContent='';var b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Sending...';
 fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.hidden=true;$('ok').hidden=false;try{localStorage.removeItem('lce_cart')}catch(x){}window.scrollTo(0,0)}).catch(function(){b.disabled=false;b.textContent='Send booking request';$('bm').textContent='Sorry, that did not send. Please email info@londoncertexperts.co.uk with your request.'})};</script>
-<script>var nb=document.querySelector('.menu'),nv=document.getElementById('nav');nb.addEventListener('click',function(){var o=nv.classList.toggle('open');nb.setAttribute('aria-expanded',o)});</script></body></html>
+<script>var nb=document.querySelector('.menu'),nv=document.getElementById('nav');nb.addEventListener('click',function(){var o=nv.classList.toggle('open');nb.setAttribute('aria-expanded',o)});</script><script src="/wa.js" defer></script>
+</body></html>
