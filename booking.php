@@ -26,6 +26,7 @@ if(!function_exists('lce_send')){function lce_send($to,$subject,$html,$text,$rep
   $body="--$bd\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n".chunk_split(base64_encode($text))."--$bd\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n".chunk_split(base64_encode($html))."--$bd--";
   return mail($to,'=?UTF-8?B?'.base64_encode($subject).'?=',$body,$hd,'-f'.FROM_ADDR);}}
 
+if(isset($_GET['check']))out(['ok'=>true,'php'=>PHP_VERSION,'mail'=>function_exists('mail'),'curl'=>function_exists('curl_init'),'resend'=>RESEND_API_KEY!=='']);
 if(($_SERVER['REQUEST_METHOD']??'')!=='POST')out(['ok'=>false,'error'=>'Invalid request.'],405);
 if(f('_gotcha')!=='')out(['ok'=>true,'ref'=>'LCE']);
 $tf=sys_get_temp_dir().'/lce_'.md5($_SERVER['REMOTE_ADDR']??'x');$n=(is_file($tf)&&time()-filemtime($tf)<3600)?(int)@file_get_contents($tf):0;
@@ -65,5 +66,5 @@ $own=shell('New booking request '.h($ref),'<p>Submitted '.date('j M Y, H:i').'. 
 $ownTxt="New booking request $ref\nWhatsApp contact OK: ".($wa?'Yes':'No')."\n\n$svcTxt\n$detTxt";
 $okO=lce_send(OWNER,'New booking request '.$ref.': '.$name.', '.$d->format('D j M'),$own,$ownTxt,$email);
 $okC=lce_send($email,'Your booking request '.$ref.' | London Cert Experts',$cust,$custTxt,OWNER);
-if(!$okO)out(['ok'=>false,'error'=>'We could not send your request. Please email '.OWNER.'.'],500);
+if(!$okO)out(['ok'=>false,'error'=>'We could not send your request. Please email '.OWNER.'.','fallback'=>true],500);
 out(['ok'=>true,'ref'=>$ref,'mailed'=>$okC]);
